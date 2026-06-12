@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NgaryMunyi Merchants - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">NgaryMunyi <span>Merchants</span></div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div style="text-align: center; padding: 50px 0;">
+            <h1>Welcome to NgaryMunyi Merchants</h1>
+            <p style="font-size: 1.2rem; margin: 20px 0;">Your one-stop shop for quality products</p>
+            <a href="products.html" class="btn">Shop Now</a>
+        </div>
+
+        <div style="margin-top: 50px;">
+            <h2>Featured Products</h2>
+            <div id="featured-products" class="products-grid"></div>
+        </div>
+    </div>
+
+    <script src="js/products.js"></script>
+    <script>
+        // Load featured products (first 2 products)
+        fetch('data/products.json')
+            .then(response => response.json())
+            .then(data => {
+                const featured = data.products.slice(0, 2);
+                const container = document.getElementById('featured-products');
+                container.innerHTML = featured.map(product => `
+                    <div class="product-card">
+                        <img src="${product.image}" alt="${product.name}">
+                        <h3>${product.name}</h3>
+                        <p>kes ${product.price.toLocaleString()}</p>
+                        <button class="btn" onclick="addToCart(${product.id})">Add to Cart</button>
+                    </div>
+                `).join('');
+            });
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCountSpan = document.getElementById('cart-count');
+            if (cartCountSpan) cartCountSpan.textContent = count;
+        }
+
+        function addToCart(productId) {
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const existing = cart.find(item => item.id === productId);
+            
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({ id: productId, quantity: 1 });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            alert('Product added to cart!');
+        }
+
+        updateCartCount();
+    </script>
+</body>
+</html>

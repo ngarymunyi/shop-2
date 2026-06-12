@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NgaryMunyi Merchants - Cart</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">NgaryMunyi <span>Merchants</span></div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>Shopping Cart</h1>
+        <div id="cart-container"></div>
+        <div id="cart-summary" class="cart-summary"></div>
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="checkout.html" class="btn" id="checkout-btn" style="display: none;">Proceed to Checkout</a>
+        </div>
+    </div>
+
+    <script src="js/cart.js"></script>
+    <script src="js/products.js"></script>
+    <script>
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCountSpan = document.getElementById('cart-count');
+            if (cartCountSpan) cartCountSpan.textContent = count;
+        }
+        updateCartCount();
+    </script>
+</body>
+</html>

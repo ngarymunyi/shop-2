@@ -1,0 +1,60 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Wireless Headphones",
+      "price": 500.00,
+      "description": "High-quality wireless headphones with noise cancellation",
+      "image": "https://cdn.pixabay.com/photo/2016/11/29/03/53/headphones-1868617_1280.png",
+      "category": "Electronics"
+    },
+    {
+      "id": 2,
+      "name": "Smart Watch",
+      "price": 1000.00,
+      "description": "Track your fitness and stay connected",
+      "image": "https://cdn.pixabay.com/photo/2024/10/12/06/55/smartwatch-9888557_640.png",
+      "category": "Electronics"
+    },
+    {
+      "id": 3,
+      "name": "Leather Wallet",
+      "price": 700.00,
+      "description": "Genuine leather wallet with multiple card slots",
+      "image": "https://cdn.pixabay.com/photo/1130456/leather-wallet-1130456_1280.png",
+      "category": "Accessories"
+    },
+    {
+      "id": 4,
+      "name": "Coffee Mug",
+      "price": 250.00,
+      "description": "Ceramic coffee mug with heat insulation",
+      "image": "https://cdn.pixabay.com/photo/2024/10/12/02/24/coffee-cup-4958406_1280.png",
+      "category": "Home"
+    },
+    {
+        "id": 5,
+        "name": "Jordan 9 shoes",
+        "price": 3000.00,
+        "description": "Premium basketball shoes with advanced cushioning",
+        "image": "https://cdn.pixabay.com/photo/2016/11/29/03/53/shoes-1868618_1280.png",
+        "category": "Footwear"
+    },
+    {
+        "id": 6,
+        "name": "whiteboardmarker",
+        "price": 250.00,
+        "description": "Set of whiteboard markers for writing and drawing",
+        "image": "https://cdn.pixabay.com/photo/2016/11/29/03/53/whiteboard-1868622_1280.png",
+        "category": "Office"
+    },
+    {
+        "id": 7,
+        "name": "Gaming Mouse",
+        "price": 1500.00,
+        "description": "Ergonomic gaming mouse with customizable buttons",
+        "image": "https://cdn.pixabay.com/photo/2016/11/29/03/53/mouse-1868623_1280.png",
+        "category": "Electronics"
+    }
+  ]
+}
